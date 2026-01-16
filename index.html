@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เส้า</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Sarabun:wght@100;300&display=swap");
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0f0f13; /* สีพื้นหลังดำหม่น */
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: "Sarabun", sans-serif;
+        color: #ccc;
+      }
+
+      /* Container สำหรับหัวใจ */
+      .heart-container {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        margin-bottom: 30px;
+        animation: beat 3s infinite ease-in-out;
+      }
+
+      /* สร้างรูปหัวใจด้วย CSS */
+      .heart {
+        background-color: #8b0000; /* สีแดงเลือดหมู */
+        width: 50px;
+        height: 80px;
+        position: absolute;
+        top: 0;
+        transition: all 0.5s ease;
+        opacity: 0.8;
+        box-shadow: 0 0 20px rgba(139, 0, 0, 0.6);
+      }
+
+      .heart-left {
+        left: 25px;
+        transform: rotate(-45deg);
+        transform-origin: 0 100%;
+        border-radius: 50px 50px 0 0;
+        animation: breakLeft 4s forwards 1s; /* อนิเมชั่นแยกฝั่งซ้าย */
+      }
+
+      .heart-right {
+        right: 25px;
+        transform: rotate(45deg);
+        transform-origin: 100% 100%;
+        border-radius: 50px 50px 0 0;
+        animation: breakRight 4s forwards 1s; /* อนิเมชั่นแยกฝั่งขวา */
+      }
+
+      /* รอยร้าวตรงกลาง */
+      .crack {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        width: 2px;
+        height: 0;
+        background: #0f0f13;
+        z-index: 10;
+        transform: translateX(-50%);
+        animation: crackLine 1s forwards 0.5s;
+      }
+
+      /* ข้อความเศร้าๆ */
+      .sad-text {
+        font-size: 1.2rem;
+        font-weight: 300;
+        text-align: center;
+        opacity: 0;
+        animation: fadeIn 3s forwards 2s; /* ค่อยๆ ปรากฏ */
+        z-index: 2;
+      }
+
+      .sub-text {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 10px;
+        opacity: 0;
+        animation: fadeIn 3s forwards 3s;
+      }
+
+      /* อนิเมชั่นต่างๆ */
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes crackLine {
+        to {
+          height: 60px;
+        }
+      }
+
+      @keyframes breakLeft {
+        0% {
+          transform: rotate(-45deg) translate(0, 0);
+        }
+        100% {
+          transform: rotate(-55deg) translate(-10px, 10px);
+          opacity: 0.5;
+        }
+      }
+
+      @keyframes breakRight {
+        0% {
+          transform: rotate(45deg) translate(0, 0);
+        }
+        100% {
+          transform: rotate(55deg) translate(10px, 10px);
+          opacity: 0.5;
+        }
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* เอฟเฟกต์ฝน */
+      .rain {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .drop {
+        position: absolute;
+        bottom: 100%;
+        width: 1px;
+        height: 60px;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0),
+          rgba(255, 255, 255, 0.25)
+        );
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        to {
+          bottom: -100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rain" id="rainBox"></div>
+
+    <div class="heart-container">
+      <div class="heart heart-left"></div>
+      <div class="heart heart-right"></div>
+      <div class="crack"></div>
+    </div>
+
+    <div class="sad-text">
+      "เขาไม่ได้ให้ความหวัง... เราเองที่บ้าพลังไปรักเขา"
+    </div>
+    <div class="sub-text">(สถานะตอนนี้: โสด (อยู่ในโหมดเมาดิบ))</div>
+
+    <script>
+      // สคริปต์สร้างฝน
+      const rainContainer = document.getElementById("rainBox");
+
+      function createRain() {
+        const drop = document.createElement("div");
+        drop.classList.add("drop");
+
+        // สุ่มตำแหน่งและความเร็วของฝน
+        drop.style.left = Math.random() * 100 + "vw";
+        drop.style.animationDuration = Math.random() * 1 + 0.5 + "s";
+        drop.style.opacity = Math.random();
+
+        rainContainer.appendChild(drop);
+
+        // ลบเม็ดฝนเมื่อตกถึงพื้นเพื่อไม่ให้หนักเครื่อง
+        setTimeout(() => {
+          drop.remove();
+        }, 2000);
+      }
+
+      // สร้างฝนถี่ๆ
+      setInterval(createRain, 50);
+    </script>
+  </body>
+</html>
